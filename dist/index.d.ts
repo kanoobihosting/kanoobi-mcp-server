@@ -5,5 +5,5 @@
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 export declare const SERVER_NAME = "kanoobi-mcp-server";
-export declare const SERVER_VERSION = "1.0.1";
+export declare const SERVER_VERSION = "1.0.2";
 export declare function createServer(): McpServer;
