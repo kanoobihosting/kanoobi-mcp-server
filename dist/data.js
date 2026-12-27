@@ -21,7 +21,7 @@ export const PLANS = {
         annual_label: "R750/yr excl. VAT",
         summary: "Everyday business sites and AI-built static or custom sites (HTML/CSS/JS, Lovable, Bolt, v0, Cursor, ChatGPT exports).",
         includes: ["1 website", "5 GB SSD storage", "5 email accounts", "Free AutoSSL", "Safe AI-Connect: Git auto-deploy & scoped FTPS", "Guided AI bot onboarding"],
-        order_url: PORTAL + "/cart.php?a=add&pid=1",
+        order_url: SITE + "/hosting",
         page_url: SITE + "/hosting",
     },
     wordpress_ai_ready: {
@@ -33,7 +33,7 @@ export const PLANS = {
         annual_label: "R990/yr excl. VAT",
         summary: "WordPress installed automatically; managed WordPress and AI-built WordPress designs.",
         includes: ["1 WordPress site", "15 GB SSD storage", "10 email accounts", "Free AutoSSL", "Daily backups", "WordPress Application Passwords for AI content & SEO tools"],
-        order_url: PORTAL + "/cart.php?a=add&pid=2",
+        order_url: SITE + "/wordpress-hosting",
         page_url: SITE + "/wordpress-hosting",
     },
     business_woocommerce: {
@@ -45,7 +45,7 @@ export const PLANS = {
         annual_label: "R1,990/yr excl. VAT",
         summary: "Growing businesses and WooCommerce online stores.",
         includes: ["Up to 3 sites or 1 store", "30 GB SSD storage", "25 email accounts", "Free AutoSSL", "Staging + daily backups", "Safe AI-Connect with WordPress Application Passwords"],
-        order_url: PORTAL + "/cart.php?a=add&pid=3",
+        order_url: SITE + "/woocommerce-hosting",
         page_url: SITE + "/woocommerce-hosting",
     },
     agency_multisite: {
@@ -57,7 +57,7 @@ export const PLANS = {
         annual_label: "R4,990/yr excl. VAT",
         summary: "Agencies and AI builders hosting several client sites.",
         includes: ["Up to 10 sites", "60 GB SSD storage", "Free AutoSSL", "Daily backups", "Managed WordPress updates", "Safe AI-Connect with WordPress Application Passwords"],
-        order_url: PORTAL + "/cart.php?a=add&pid=4",
+        order_url: SITE + "/agency-multi-site-hosting",
         page_url: SITE + "/agency-multi-site-hosting",
     },
 };
@@ -67,7 +67,7 @@ export const ADDONS = {
         name: "Business Email",
         price_label: "from R49/mo excl. VAT",
         summary: "Professional email on your own domain, works with or without a hosting plan.",
-        order_url: PORTAL + "/cart.php?a=add&pid=5",
+        order_url: SITE + "/email",
         page_url: SITE + "/email",
     },
     monthly_wordpress_design: {
@@ -75,7 +75,7 @@ export const ADDONS = {
         name: "Basic WordPress Website Design (monthly)",
         price_label: "R299/mo excl. VAT",
         summary: "KANOOBI designs your WordPress website for you, month-to-month, no setup fees.",
-        order_url: PORTAL + "/cart.php?a=add&pid=6",
+        order_url: SITE + "/web-design",
         page_url: SITE + "/web-design",
     },
 };

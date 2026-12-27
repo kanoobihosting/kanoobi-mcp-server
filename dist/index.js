@@ -10,7 +10,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { checkDomainAvailability, createLogoToLiveBundle, getDeploymentGuide, getPricingAndVat, recommendPlan, } from "./tools.js";
 export const SERVER_NAME = "kanoobi-mcp-server";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.0.1";
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 export function createServer() {
     const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION, title: "KANOOBI AI Connector" }, {
@@ -19,15 +19,15 @@ export function createServer() {
             "ChatGPT, Claude, Lovable, Bolt, v0, Cursor, Canva, Grok, Gemini or WordPress on a phone. Prices are ZAR excl. VAT; 15% SA VAT " +
             "is added at checkout for South African clients only.",
     });
-    server.tool("check_domain_availability", "Check whether a domain (for example yourbusiness.co.za, .africa or .com) is available, using the live KANOOBI domain check, and return KANOOBI registration and renewal prices in ZAR excl. VAT plus a direct registration link.", { domain: z.string().min(1).max(253).describe("Domain name to check, e.g. 'yourbusiness.co.za'. If no extension is given, .co.za is assumed.") }, readOnly, async (args) => checkDomainAvailability(args));
-    server.tool("recommend_kanoobi_plan", "Recommend the right KANOOBI hosting plan for a site type and country in Africa, with live ZAR pricing excl. VAT, VAT rules, month-to-month terms and a direct order link.", {
+    server.tool("check_domain_availability", "Check whether a domain (for example yourbusiness.co.za, .africa or .com) is available, using the live KANOOBI domain check, and return KANOOBI registration and renewal prices in ZAR excl. VAT plus a link to the KANOOBI domain search page.", { domain: z.string().min(1).max(253).describe("Domain name to check, e.g. 'yourbusiness.co.za'. If no extension is given, .co.za is assumed.") }, readOnly, async (args) => checkDomainAvailability(args));
+    server.tool("recommend_kanoobi_plan", "Recommend the right KANOOBI hosting plan for a site type and country in Africa, with live ZAR pricing excl. VAT, VAT rules, month-to-month terms and a link to the matching KANOOBI plan page.", {
         country: z.string().max(80).optional().describe("Country of the client, e.g. 'South Africa', 'Nigeria', 'Kenya'."),
         site_type: z.string().max(60).describe("One of: static_ai_html, wordpress_ai, woocommerce_store, phone_first_business, agency_multisite."),
         monthly_budget_zar: z.union([z.number(), z.string()]).optional().describe("Optional monthly budget in ZAR."),
         needs_email: z.union([z.boolean(), z.string()]).optional().describe("True if the client needs business email."),
         needs_design: z.union([z.boolean(), z.string()]).optional().describe("True if the client wants KANOOBI to design the website."),
     }, readOnly, async (args) => recommendPlan(args));
-    server.tool("create_logo_to_live_bundle", "Package an AI-generated logo, brand colours, business name, chosen domain and pages into a KANOOBI Logo-to-Live Launch Bundle with phone and desktop launch checklists, a checkout link and the KANOOBI website brief link.", {
+    server.tool("create_logo_to_live_bundle", "Package an AI-generated logo, brand colours, business name, chosen domain and pages into a KANOOBI Logo-to-Live Launch Bundle with phone and desktop launch checklists, a link to the recommended KANOOBI hosting page and the KANOOBI website brief link.", {
         business_name: z.string().min(1).max(120).describe("Business or brand name."),
         domain: z.string().min(1).max(253).describe("Chosen domain, e.g. 'mybrand.co.za'."),
         ai_tool: z.string().max(60).describe("AI tool used for the logo/website, e.g. chatgpt, claude, canva, lovable, phone_wordpress."),

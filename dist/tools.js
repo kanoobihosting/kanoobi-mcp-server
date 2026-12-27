@@ -143,8 +143,8 @@ export async function checkDomainAvailability(args) {
         primary = {
             domain: p.domain, tld: "." + p.tld, status, available: status === "available",
             register_price: pr.registration, renew_price: pr.renewal,
-            register_url: PORTAL + "/cart.php?a=add&domain=register&query=" + q,
-            transfer_url: PORTAL + "/cart.php?a=add&domain=transfer&query=" + q,
+            register_url: SITE + "/domains?domain=" + q,
+            transfer_url: SITE + "/domains?domain=" + q,
         };
     }
     const pr = priceFor(p.tld);
@@ -154,12 +154,12 @@ export async function checkDomainAvailability(args) {
         status: primary.status,
         available: primary.status === "available",
         pricing: { registration: pr.registration, renewal: pr.renewal, offered_by_kanoobi: pr.offered_by_kanoobi, currency: "ZAR", vat: VAT_NOTE },
-        register_url: pr.offered_by_kanoobi ? primary.register_url : SITE + "/domains",
-        transfer_url: primary.transfer_url,
+        register_url: pr.offered_by_kanoobi ? SITE + "/domains?domain=" + encodeURIComponent(primary.domain) : SITE + "/domains",
+        transfer_url: SITE + "/domains?domain=" + encodeURIComponent(primary.domain),
         domain_search_url: SITE + "/domains?domain=" + encodeURIComponent(primary.domain),
         alternatives: alternatives.map((a) => ({
             domain: a.domain, status: a.status, available: a.status === "available",
-            registration: a.register_price + " excl. VAT", renewal: a.renew_price + " excl. VAT", register_url: a.register_url,
+            registration: a.register_price + " excl. VAT", renewal: a.renew_price + " excl. VAT", register_url: SITE + "/domains?domain=" + encodeURIComponent(a.domain),
         })),
         note_if_taken: primary.status === "taken" ? "If you already own this domain, you can transfer it to KANOOBI or point its DNS to KANOOBI hosting." : undefined,
         checked_via: source,
@@ -272,7 +272,7 @@ export function createLogoToLiveBundle(args) {
         domain: pd.domain,
         domain_pricing: { registration: pr.registration, renewal: pr.renewal },
         domain_check_url: SITE + "/domains?domain=" + q,
-        domain_register_url: pr.offered_by_kanoobi ? PORTAL + "/cart.php?a=add&domain=register&query=" + q : SITE + "/domains",
+        domain_register_url: pr.offered_by_kanoobi ? SITE + "/domains?domain=" + q : SITE + "/domains",
         ai_tool: guide ? guide.tool : toolRaw || "not specified",
         country: vat.billing_country,
         brand: {
