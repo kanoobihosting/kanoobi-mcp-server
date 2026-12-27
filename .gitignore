@@ -1,0 +1,11 @@
+node_modules/
+*.log
+
+# Local deployment scratch / live-site files (not part of the public package)
+.htaccess
+.htaccess.*
+htaccess.*
+*.php
+live-test*
+llms.*.txt
+*.tgz

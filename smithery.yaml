@@ -1,0 +1,10 @@
+# Smithery configuration for the official KANOOBI AI Connector
+runtime: typescript
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['dist/index.js'] })
+  exampleConfig: {}

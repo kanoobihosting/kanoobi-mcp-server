@@ -1,0 +1,7 @@
+src/
+test/
+remote/
+node_modules/
+live-test*
+htaccess*
+*.php

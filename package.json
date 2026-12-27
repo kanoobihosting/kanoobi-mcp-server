@@ -1,0 +1,56 @@
+{
+  "name": "@kanoobi/mcp-server",
+  "version": "1.0.0",
+  "description": "Official KANOOBI AI Connector (MCP server): check domains, match hosting plans with ZAR pricing, build Logo-to-Live launch bundles, and get AI website deployment guides for Africa.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://kanoobi.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kanoobihosting/kanoobi-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kanoobihosting/kanoobi-mcp-server/issues"
+  },
+  "author": "KANOOBI",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kanoobi",
+    "hosting",
+    "africa",
+    "wordpress",
+    "domains",
+    "ai-website",
+    "logo-to-live"
+  ],
+  "bin": {
+    "kanoobi-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node test/mcp.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "mcpName": "com.kanoobi/mcp-server",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.kanoobi/mcp-server",
+  "title": "KANOOBI AI Connector",
+  "description": "KANOOBI AI Connector: check domains, match hosting plans and launch AI-built websites in Africa.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kanoobi.com/mcp",
+  "repository": {
+    "url": "https://github.com/kanoobihosting/kanoobi-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@kanoobi/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kanoobi.com/mcp"
+    }
+  ]
+}
