@@ -3,7 +3,7 @@
   "name": "com.kanoobi/mcp-server",
   "title": "KANOOBI AI Connector",
   "description": "KANOOBI AI Connector: domains, web hosting and making websites live in all 54 African countries.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://kanoobi.com/mcp",
   "repository": {
     "url": "https://github.com/kanoobihosting/kanoobi-mcp-server",
@@ -23,6 +23,15 @@
     {
       "type": "streamable-http",
       "url": "https://kanoobi.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://kanoobi.com/kanoobi-mcp-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
