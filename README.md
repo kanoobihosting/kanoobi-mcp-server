@@ -148,6 +148,16 @@ The remote endpoint implementation lives in `remote/mcp-handler.php` (deployed a
 
 Phase 2 (after payments and domain registration are fully live): one-prompt deploy using a scoped deploy key from the KANOOBI ClientZone, with no access to billing, cards or passwords.
 
+## Acceptable Use & Access Revocation
+
+KANOOBI shared hosting and the KANOOBI AI Connector are strictly for **websites and normal business email**: no software development, app backends, bots, scrapers, crypto-mining, bulk spam, or prohibited root uploads.
+
+- **First violation** (for example software development, app backends, bots, scrapers, bulk spam, or using KANOOBI servers for any purpose other than websites and normal business email): your access (AI Connector and hosting access) is revoked immediately, KANOOBI is alerted and inspects the account, you receive a formal warning, and once the issue is cleared, access is restored.
+- **Second violation:** your account is cancelled for abusive use of our servers for a purpose they are not intended for.
+- Active severe illegal activity, malware or phishing remains subject to immediate suspension and legal escalation as required.
+
+Everyone who signs up agrees to the [Terms of Use](https://kanoobi.com/terms) and the [Acceptable Use Policy](https://kanoobi.com/acceptable-use-policy) (sections 6A and 6B) at registration and checkout.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
